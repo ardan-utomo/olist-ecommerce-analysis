@@ -11,6 +11,8 @@ quality, sales growth, and what drove a major sales spike.
   mostly from more orders, not bigger orders.
 - **24 Nov 2017 (Black Friday)** alone had 1,176 orders, about 16% of that
   month's total.
+- Delivery delays are associated with sharply lower review scores:
+  4.29 for on-time orders vs 1.70 for orders more than 7 days late.
 
 ## Business Questions
 
@@ -64,6 +66,31 @@ days afterward. The spike coincides with Black Friday, but the dataset has
 no promotion data, so the cause is an inference rather than something
 the data proves.
 
+### 4. Delivery delays and review scores
+
+Orders delivered after the estimated date receive much lower review
+scores, and the score keeps falling as the delay grows.
+
+| Delivery | Orders | Avg review score |
+|---|---|---|
+| On time | 89,443 | 4.29 |
+| 1-3 days late | 1,852 | 3.29 |
+| 4-7 days late | 1,748 | 2.11 |
+| More than 7 days late | 2,781 | 1.70 |
+
+- About 6.7% of reviewed delivered orders (6,381 of 95,824) arrived after
+  the estimated date.
+- Even a 1-3 day delay lowers the average score by about 1 point.
+- The sharpest drop happens between 1-3 and 4-7 days late. After a week,
+  scores are already close to the bottom of the 1-5 scale.
+
+**Method notes**
+- Reviews: 547 orders have more than one review, so scores are averaged
+  per order before joining to avoid double counting.
+- Lateness is compared by date only. The estimated delivery date has no
+  time component, and comparing raw timestamps wrongly flagged 1,292
+  same-day deliveries as late. This was caught and corrected.
+
 ## Limitations
 
 - Revenue uses product price only. Freight is excluded.
@@ -72,6 +99,13 @@ the data proves.
 - The cause of the revenue decline from Jun to Aug 2018 is unknown.
 - Data comes from a single marketplace and cannot represent the whole
   market.
+- Late delivery is associated with lower scores, but this analysis does
+  not prove it is the cause. Late orders may also have other problems.
+- Only orders with a review are included, so customers who did not leave
+  a review are not represented.
+- The estimated delivery date is the platform's own estimate, not
+  necessarily what the customer expected.
+
 
 ## Repository Structure
 
@@ -93,5 +127,4 @@ README.md
 ## Next Steps
 
 - Top product categories by revenue
-- Delivery time and its relationship with review scores
 - Charts for the monthly trend (Python)
