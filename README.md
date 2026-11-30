@@ -57,6 +57,7 @@ reviews, and sellers. The raw data is not included in this repo.
 Revenue per order stayed roughly between 124 and 149 BRL in every month,
 so growth was driven mainly by the number of orders, not by customers
 spending more per order.
+![Monthly revenue](monthly_revenue.png)
 
 ### 3. Black Friday spike
 
