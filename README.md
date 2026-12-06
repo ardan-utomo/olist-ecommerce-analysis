@@ -1,4 +1,4 @@
-# Olist E-commerce Analysis (SQL)
+# Olist E-commerce Analysis (SQL + Python)
 
 Exploring ~99,000 real e-commerce orders with SQL to understand data
 quality, sales growth, and what drove a major sales spike.
@@ -30,8 +30,8 @@ reviews, and sellers. The raw data is not included in this repo.
 
 ## Tools
 
-- SQLite
-- DB Browser for SQLite
+- SQLite, DB Browser for SQLite
+- Python (pandas, matplotlib), Jupyter Notebook
 
 ## Findings
 
@@ -112,13 +112,16 @@ scores, and the score keeps falling as the delay grows.
 
 ## Repository Structure
 
-```
 sql/
   00_data_quality_checks.sql
   01_monthly_revenue.sql
   02_black_friday_check.sql
+  03_delivery_vs_review.sql
+notebooks/
+  analysis.ipynb
+monthly_revenue.png
+delay_vs_review.png
 README.md
-```
 
 ## How to Reproduce
 
@@ -126,6 +129,8 @@ README.md
 2. Create a new SQLite database and import the CSV files as tables
    (DB Browser for SQLite: File, Import, Table from CSV file).
 3. Run the files in `sql/` in order.
+4. 4. To reproduce the charts, open the notebook in Jupyter (requires
+   pandas and matplotlib) in the same folder as your `olist.db` file.
 
 ## Next Steps
 
