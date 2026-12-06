@@ -118,7 +118,7 @@ sql/
   02_black_friday_check.sql
   03_delivery_vs_review.sql
 notebooks/
-  analysis.ipynb
+  Analysis.ipynb
 monthly_revenue.png
 delay_vs_review.png
 README.md
