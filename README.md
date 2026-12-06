@@ -79,6 +79,8 @@ scores, and the score keeps falling as the delay grows.
 | 4-7 days late | 1,748 | 2.11 |
 | More than 7 days late | 2,781 | 1.70 |
 
+![Review score by delivery delay](delay_vs_review.png)
+
 - About 6.7% of reviewed delivered orders (6,381 of 95,824) arrived after
   the estimated date.
 - Even a 1-3 day delay lowers the average score by about 1 point.
